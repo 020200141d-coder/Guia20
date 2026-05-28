@@ -1,0 +1,62 @@
+{
+  "project_info": {
+    "project_number": "1093383886578",
+    "project_id": "guia-8-1a6bb",
+    "storage_bucket": "guia-8-1a6bb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1093383886578:android:995d355bd9a15f7b8ba26b",
+        "android_client_info": {
+          "package_name": "com.example.artesanias_andinas"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1093383886578-jiarp2rvsi44mgm13g3md71aqgun7l0u.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.artesanias_andinas",
+            "certificate_hash": "a03197cd146a86597d3bdc367373622767b11775"
+          }
+        },
+        {
+          "client_id": "1093383886578-k3rkgop44lh4bnq61tk6nvpmgcu9dhd9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.artesanias_andinas",
+            "certificate_hash": "f26261f0746583a9af0a6cb5a88d7461a592e85f"
+          }
+        },
+        {
+          "client_id": "1093383886578-gn06l359uo5pjfe0ge76jhdsmvjpvs21.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDv7Q_A4-OOiTR6G3rJIYOC0KRyZOH9dRM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1093383886578-gn06l359uo5pjfe0ge76jhdsmvjpvs21.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1093383886578-e0oaj7go5nh7fq8m3ps649gr9as7sfrv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.artesaniasAndinas"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
