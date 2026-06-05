@@ -75,6 +75,12 @@ import '../../features/ai_chat/domain/repositories/ai_chat_repository.dart';
 import '../../features/ai_chat/domain/usecases/send_message_usecase.dart';
 import '../../features/ai_chat/domain/usecases/get_chat_history_usecase.dart';
 
+// VISION ANALYSIS — Lab 20
+import '../../features/vision_analysis/data/datasources/vision_datasource.dart';
+import '../../features/vision_analysis/data/repositories/image_analysis_repository_impl.dart';
+import '../../features/vision_analysis/domain/repositories/image_analysis_repository.dart';
+import '../../features/vision_analysis/domain/usecases/analyze_image_usecase.dart';
+
 final sl = GetIt.instance;
 
 Future<void> init() async {
@@ -292,11 +298,26 @@ Future<void> init() async {
     () => AiChatRepositoryImpl(
       sl<GeminiDataSource>(),
       FirebaseFirestore.instance,
+      
     ),
   );
+  
 
   sl.registerLazySingleton(() => SendMessageStreamingUseCase(sl()));
   sl.registerLazySingleton(() => SendMessageUseCase(sl()));
   sl.registerLazySingleton(() => GetChatHistoryUseCase(sl()));
+
+  // Lab 20: Vision Analysis
+  sl.registerLazySingleton<VisionDataSource>(
+    () => VisionDataSourceImpl(),
+  );
+  sl.registerLazySingleton<ImageAnalysisRepository>(
+    () => ImageAnalysisRepositoryImpl(
+      sl<VisionDataSource>(),
+      FirebaseFirestore.instance,
+    ),
+  );
+  sl.registerLazySingleton(() => AnalyzeImageUseCase(sl()));
+  sl.registerLazySingleton(() => AskAboutImageUseCase(sl()));
 
 }

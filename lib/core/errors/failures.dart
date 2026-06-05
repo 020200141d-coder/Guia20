@@ -92,3 +92,8 @@ class AiChatFailure extends Failure {
 class FirestoreHistoryFailure extends Failure {
   const FirestoreHistoryFailure({required super.message});
 }
+
+/// Fallo en el análisis visual con Gemini (Lab 20)
+class VisionAnalysisFailure extends Failure {
+  const VisionAnalysisFailure({required super.message});
+}

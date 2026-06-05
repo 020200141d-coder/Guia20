@@ -3,6 +3,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../controllers/camera_controller.dart';
 import '../widgets/photo_preview_card.dart';
 
@@ -60,6 +61,20 @@ class CameraPage extends ConsumerWidget {
               label: const Text('Seleccionar de galería'),
             ),
             if (cameraState.photo != null) ...[
+              const SizedBox(height: 8),
+              // Botón: Analizar con IA
+              FilledButton.icon(
+                onPressed: () => context.push(
+                  '/vision',
+                  extra: {
+                    'imagePath': cameraState.photo!.localPath,
+                    'productContext': null,
+                  },
+                ),
+                icon: const Icon(Icons.auto_awesome),
+                label: const Text('Analizar con IA'),
+                style: FilledButton.styleFrom(backgroundColor: Colors.teal),
+              ),
               const SizedBox(height: 8),
               // Botón: Usar esta foto
               FilledButton.icon(

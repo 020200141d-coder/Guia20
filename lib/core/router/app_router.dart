@@ -20,6 +20,9 @@ import '../../features/camera/presentation/pages/camera_page.dart';
 // AI CHAT — Lab 19
 import '../../features/ai_chat/presentation/pages/chat_page.dart';
 
+// VISION ANALYSIS — Lab 20
+import '../../features/vision_analysis/presentation/pages/vision_analysis_page.dart';
+
 import '../providers/firebase_providers.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
@@ -153,6 +156,21 @@ GoRouter createAppRouter(
           return ChatPage(
             productContext: extra?['productContext'],
             productName: extra?['productName'],
+          );
+        },
+      ),
+
+      /// =====================================================
+      /// VISION ANALYSIS — Lab 20
+      /// =====================================================
+      GoRoute(
+        path: '/vision',
+        name: 'vision',
+        builder: (context, state) {
+          final extra = state.extra as Map<String, String?>;
+          return VisionAnalysisPage(
+            imagePath: extra['imagePath']!,
+            productContext: extra['productContext'],
           );
         },
       ),
